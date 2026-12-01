@@ -2,6 +2,8 @@
 
 A one-button spinning-top brawler set on a sunlit wooden desk. Race the CPU for milk, draft a team of toy figurines, and time a charged hit to win the match.
 
+Choose **English** or **简体中文** in the top-right corner of the opening screen. Each language has its own interface and voice cues.
+
 ## How to play
 
 - **Milk Rush** — Mash Shift for 10 seconds. Each of your first 100 sips adds 2 base HP.
@@ -13,7 +15,11 @@ A one-button spinning-top brawler set on a sunlit wooden desk. Race the CPU for 
 
 Open `index.html` in a recent browser. To serve the game locally, run `python -m http.server 8000` from this directory and open `http://localhost:8000/`.
 
-The English single-player edition runs on static hosting. It bundles its gameplay assets and audio and can use flat character portraits when WebGL is unavailable.
+This bilingual single-player edition runs on static hosting. It bundles its gameplay assets and audio and can use flat character portraits when WebGL is unavailable.
+
+## 简体中文
+
+打开 `index.html`，在首页右上角选择「简体中文」。抢奶时连按 Shift 或连点屏幕。组队时短按 Shift 切换、长按松手确认。战斗时短按突进，长按蓄力，进入金色区间后松手。
 
 ## Credits
 

@@ -1,0 +1,31 @@
+.language-switch {
+  position: absolute;
+  z-index: 4;
+  top: max(12px, calc(env(safe-area-inset-top) + 6px));
+  right: max(12px, calc(env(safe-area-inset-right) + 6px));
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 9px;
+  background: rgb(45 24 13 / .87);
+  color: #fff5e2;
+  font: 750 14px / 1 system-ui, sans-serif;
+  pointer-events: auto;
+}
+
+.tuonai-home[data-laughing] .language-switch { display: none; }
+
+.language-switch :is(a, span) {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding-inline: .74em;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.language-switch [aria-current] { color: #ffdc65; }
+.language-switch a:hover { background: rgb(255 233 178 / .14); }
+.language-switch a:focus-visible { outline: 2px solid #ffe69c; outline-offset: 2px; }

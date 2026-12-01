@@ -17,7 +17,10 @@ const gameAudio = {
     this.master = context.createGain();
     this.master.gain.value = this.muted ? 0 : .80;
     this.master.connect(context.destination);
-    this.loading = localScript('assets/audio/bank.js').then(async () => {
+    const bank = document.documentElement.lang === 'zh-CN'
+      ? 'assets/audio/bank.zh.js'
+      : 'assets/audio/bank.js';
+    this.loading = localScript(bank).then(async () => {
       const entries = Object.entries(localClips || {});
       await Promise.allSettled(entries.map(async ([key, base64]) => {
         const buffer = Uint8Array.from(atob(base64), c => c.charCodeAt(0)).buffer;

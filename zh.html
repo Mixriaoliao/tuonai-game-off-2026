@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN" data-game-mode="solo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>陀奶</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="battle-hud.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="milk-rush.css">
+  <link rel="stylesheet" href="draft-gallery.css">
+  <link rel="stylesheet" href="challenge.css">
+  <link rel="stylesheet" href="stage-ceremony.css">
+  <link rel="stylesheet" href="language.css">
+</head>
+<body>
+  <main id="app" data-phase="loading">
+    <section id="stage" aria-label="陀奶游戏画面">
+      <canvas id="game" class="scene" width="1440" height="810" tabindex="0" aria-label="陀奶游戏画面"></canvas>
+      <div id="status" class="visually-hidden" aria-live="polite"></div>
+      <p id="asset-warn" hidden role="alert"></p>
+
+      <header id="welcome-paper" class="tuonai-home" hidden>
+        <nav class="language-switch" aria-label="语言">
+          <a href="index.html" lang="en" hreflang="en">English</a>
+          <span lang="zh-Hans" aria-current="page">简体中文</span>
+        </nav>
+        <div class="tuonai-left">
+          <div id="welcome-menu">
+            <div class="tuonai-brand">
+              <div class="tuonai-mark">
+                <img class="tuonai-splash" src="assets/home/milk-splash.webp" width="1416" height="536" alt="">
+                <h1 class="tuonai-title">
+                  <img src="assets/home/title.webp" width="1376" height="602" alt="陀奶">
+                </h1>
+                <button id="welcome-mascot" class="tuonai-perch" type="button" aria-label="野生蛙奶，播放奶蛙大笑">
+                  <img src="assets/home/naiwa-perched-hd.webp" width="1024" height="612" alt="">
+                </button>
+              </div>
+            </div>
+            <div id="welcome-controls" class="action-mount"></div>
+          </div>
+          <button id="welcome-laugh" class="tuonai-laugh" type="button" aria-label="奶蛙大笑。点击返回首页" hidden>
+            <canvas id="welcome-laugh-art" class="tuonai-laugh-art" width="560" height="668" aria-hidden="true"></canvas>
+          </button>
+          <audio id="welcome-laugh-audio" preload="none" data-src="assets/home/naiwa-laugh.mp3"></audio>
+        </div>
+      </header>
+
+      <section id="rush-dial" class="panel" aria-labelledby="rush-heading" data-pull="idle" hidden>
+        <div class="rush-header">
+          <h2 id="rush-heading">
+            <img data-src="assets/rush/rush-title.webp" width="1440" height="321" fetchpriority="low" alt="连续抢奶奶">
+          </h2>
+          <div class="rush-timing">
+            <p id="rush-cheer"></p>
+            <p class="rush-clock"><strong id="rush-time" class="number"></strong><span> 秒</span></p>
+          </div>
+        </div>
+
+        <div class="rush-play-area">
+          <div class="rush-content">
+            <div class="rush-visual" aria-hidden="true">
+              <div class="rush-shadow rush-shadow-you"></div>
+              <div class="rush-shadow rush-shadow-bottle"></div>
+              <div class="rush-shadow rush-shadow-rival"></div>
+              <canvas id="rush-characters" class="rush-character-layer" width="1000" height="450"></canvas>
+              <div id="rush-bottle" class="rush-bottle">
+                <img data-src="assets/rush/yellow-bottle.webp" width="440" height="1024" fetchpriority="low" alt="">
+                <canvas id="rush-liquid" width="320" height="745"></canvas>
+              </div>
+              <canvas id="rush-hands" class="rush-character-layer" width="1000" height="450"></canvas>
+              <div hidden>
+                <img id="naiwa-smile" data-src="assets/rush/naiwa.webp" width="864" height="1030" fetchpriority="low" alt="">
+                <img id="naiwa-faces" data-src="assets/rush/naiwa-faces.webp" width="1024" height="645" fetchpriority="low" alt="">
+                <img id="naiwa-limbs" data-src="assets/rush/naiwa-limbs.webp" width="640" height="512" fetchpriority="low" alt="">
+              </div>
+            </div>
+            <div class="rush-scoreboard">
+              <div class="rush-score-card">
+                <p class="rush-score-name">你</p>
+                <strong id="rush-score" class="number">0 口</strong>
+                <p id="rush-hp"></p>
+              </div>
+              <div class="rush-score-card rush-score-card-rival">
+                <p id="rush-rival-name" class="rush-score-name">人机</p>
+                <strong id="rush-rival-score" class="number">0 口</strong>
+                <p id="rush-rival-hp"></p>
+              </div>
+            </div>
+            <p id="rush-subtitle">你和电脑一起抢奶奶</p>
+            <p class="rush-instruction">连点画面<span class="rush-keyboard">或按 Shift</span> · 前 100 口每口 +2 血量</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="challenge-paper" class="panel table-panel" aria-labelledby="challenge-title" hidden>
+        <div class="challenge-heading">
+          <h2 id="challenge-title">挑战奶蛙？</h2>
+        </div>
+        <p id="challenge-summary"></p>
+        <ul id="challenge-lineup" aria-label="推荐站位" hidden>
+          <li></li><li></li><li></li><li></li>
+        </ul>
+        <div class="challenge-actions" role="group" aria-label="选择是否挑战">
+          <button id="challenge-accept" class="challenge-key" type="button">挑战觉醒</button>
+          <button id="challenge-skip" class="challenge-key" type="button">直接选人</button>
+        </div>
+        <p class="challenge-keyboard">短按 Shift 切换 · 长按确认</p>
+      </section>
+
+      <section id="draft-paper" class="panel table-panel" hidden>
+        <div class="draft-status">
+          <p id="draft-milk"></p>
+          <img class="draft-milk-splash" src="assets/home/milk-splash.webp" alt="" aria-hidden="true">
+          <div class="draft-header">
+            <h2 id="draft-heading">
+              <span id="draft-heading-label">选人</span>
+              <img id="draft-title-select" class="draft-title-art" data-src="assets/gallery/draft-select.webp" alt="" aria-hidden="true" hidden>
+              <img id="draft-title-position" class="draft-title-art" data-src="assets/gallery/draft-position.webp" alt="" aria-hidden="true" hidden>
+            </h2>
+            <div class="draft-capacity">
+              <p id="draft-count" aria-live="polite"></p>
+              <div id="draft-slots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div id="draft-preview" aria-hidden="true" hidden>
+          <img id="draft-naiwa-preload" data-src="assets/sculptures/still-00.webp" alt="" hidden>
+          <img id="draft-pedestal" data-src="assets/gallery/turntable.webp" width="1070" height="321" alt="">
+          <div class="draft-contact-shadow"></div>
+          <div class="draft-turntable">
+            <img id="draft-figure" alt="" decoding="async">
+            <canvas id="draft-sculpture" hidden aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div id="draft-details" hidden>
+          <p id="draft-name"></p>
+          <p id="draft-seat" hidden></p>
+          <p id="draft-skill"></p>
+        </div>
+        <p id="draft-feedback" role="status" hidden></p>
+        <div id="draft-controls" class="action-mount"></div>
+      </section>
+
+      <section id="briefing-paper" class="panel table-panel ceremony-panel" aria-labelledby="briefing-title" hidden>
+        <div class="ceremony-mark">
+          <img class="ceremony-milk" src="assets/home/milk-splash.webp" alt="">
+          <h2 id="briefing-title" class="ceremony-title"><span>开战</span><img alt="" hidden></h2>
+        </div>
+        <p id="briefing-line"></p>
+        <p id="briefing-feedback" role="status" hidden></p>
+        <div id="briefing-controls" class="ceremony-controls"></div>
+      </section>
+
+      <section id="match-hud" class="panel" aria-label="对战状态" hidden>
+        <div class="health health-home">
+          <strong id="hud-home-name" class="hud-readout">我方陀螺</strong>
+          <div id="hud-home-meter" class="health-track" role="meter" aria-labelledby="hud-home-name" aria-valuemin="0">
+            <span id="hp-home-ghost" class="health-ghost"></span><span id="hp-home-fill"></span>
+          </div>
+        </div>
+        <strong id="match-timer" class="number hud-readout"></strong>
+        <div class="health health-away">
+          <strong id="hud-away-name" class="hud-readout">对手陀螺</strong>
+          <div id="hud-away-meter" class="health-track" role="meter" aria-labelledby="hud-away-name" aria-valuemin="0">
+            <span id="hp-away-ghost" class="health-ghost"></span><span id="hp-away-fill"></span>
+          </div>
+        </div>
+        <div id="dock-charge-wrap" hidden>
+          <p id="dock-charge-label"></p>
+          <div id="dock-charge-track" aria-hidden="true">
+            <div id="dock-charge-sweet"></div>
+            <div id="dock-charge-fill"></div>
+          </div>
+        </div>
+      </section>
+      <p id="match-warning" class="notice" hidden>对手连接中断，等待重连</p>
+
+      <div id="winner-reveal" hidden role="img" aria-label="获胜一方的陀螺变成大笑的奶娃">
+        <div class="winner-contact"></div>
+        <div class="winner-burst"></div>
+        <div class="winner-figure">
+          <img id="winner-portrait" alt="">
+          <canvas id="winner-sculpture" hidden aria-hidden="true"></canvas>
+        </div>
+      </div>
+
+      <section id="result-ticket" class="panel table-panel ceremony-panel" aria-labelledby="result-title" hidden>
+        <div class="ceremony-mark">
+          <img class="ceremony-milk" src="assets/home/milk-splash.webp" alt="">
+          <h2 id="result-title" class="ceremony-title"><span></span><img alt="" hidden></h2>
+        </div>
+        <div class="result-recap">
+          <dl class="result-columns">
+            <div><dt>碰撞</dt><dd id="result-clashes" class="number"></dd></div>
+            <div><dt>完美重击</dt><dd id="result-perfect" class="number"></dd></div>
+            <div><dt>总伤害</dt><dd id="result-damage" class="number"></dd></div>
+          </dl>
+          <div id="result-controls" class="ceremony-controls"></div>
+        </div>
+      </section>
+
+      <section id="room-ticket" class="panel table-panel" hidden>
+        <h2 id="room-title"></h2>
+        <p id="room-link" hidden></p>
+        <p id="room-status" role="status" hidden></p>
+        <div id="room-controls" class="action-mount"></div>
+      </section>
+
+      <p id="scene-notice" class="notice" hidden></p>
+      <div id="load" aria-live="polite"><span>正在载入</span></div>
+      <button id="audio-toggle" type="button" aria-label="静音" aria-pressed="false" hidden>♪</button>
+
+      <div id="arena-controls"></div>
+      <div id="dock-actions" role="group" aria-label="操作" hidden>
+        <button id="btn-primary" type="button" class="btn">开始</button>
+        <button id="btn-secondary" type="button" class="btn" hidden>切换</button>
+        <button id="btn-extra" type="button" class="btn" hidden>更多</button>
+      </div>
+    </section>
+  </main>
+  <script src="rush-motion.js"></script>
+  <script src="rush-liquid.js"></script>
+  <script src="welcome-laugh.js"></script>
+  <script src="game-audio.js"></script>
+  <script src="figure-turntable.js"></script>
+  <script src="presentation.zh.js"></script>
+  <script src="game.zh.js"></script>
+</body>
+</html>
