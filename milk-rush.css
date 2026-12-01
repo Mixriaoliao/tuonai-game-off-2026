@@ -1,0 +1,242 @@
+#rush-dial {
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+  padding: max(clamp(17px, 3.2svh, 34px), env(safe-area-inset-top)) 15px max(16px, env(safe-area-inset-bottom));
+  color: var(--chalk);
+}
+
+#rush-dial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(51 24 12 / .46), transparent 48%, transparent 67%, rgb(54 26 11 / .26));
+}
+
+.rush-header, .rush-content { position: relative; }
+.rush-header { display: grid; justify-items: center; width: 100%; }
+
+#rush-heading img {
+  display: block;
+  width: min(88vw, 560px);
+  height: auto;
+  filter: drop-shadow(0 5px 5px rgb(54 24 9 / .36));
+  transform-origin: center 85%;
+  animation: rush-title-float 4.7s ease-in-out infinite;
+}
+
+.rush-timing {
+  display: grid;
+  justify-items: center;
+  row-gap: 4px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+#rush-cheer, .rush-clock, .rush-scoreboard, #rush-subtitle, .rush-instruction {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px var(--scene-edge);
+  text-shadow: var(--scene-text-shadow);
+}
+
+#rush-cheer {
+  font-size: clamp(20px, 2.1vw, 31px);
+  font-weight: 820;
+  line-height: 1.22;
+  letter-spacing: .055em;
+  color: #fff2cf;
+  transform-origin: center;
+}
+
+.rush-clock {
+  color: #fffbeb;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+#rush-time {
+  font-size: clamp(45px, 4.8vw, 70px);
+  font-weight: 870;
+  letter-spacing: -.055em;
+}
+
+.rush-clock span { color: #ffe1a6; font-size: clamp(16px, 1.7vw, 23px); font-weight: 800; }
+
+.rush-play-area {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  container-type: size;
+}
+
+.rush-content {
+  align-self: center;
+  width: min(83vw, 1000px, 150svh);
+  width: min(83vw, 1000px, max(240px, calc(222cqh - 326px)));
+  text-align: center;
+  min-width: 0;
+}
+
+.rush-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 450;
+}
+
+.rush-character-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#rush-characters { z-index: 1; }
+#rush-hands { z-index: 3; }
+
+.rush-shadow {
+  position: absolute;
+  width: 28%;
+  height: 10%;
+  left: 23%;
+  bottom: .6%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgb(62 30 13 / .55), rgb(62 30 13 / .20) 43%, transparent 74%);
+  transition: left 146ms ease-out, width 146ms ease-out, opacity 146ms ease-out;
+}
+
+.rush-shadow-rival { left: 75%; }
+.rush-shadow-bottle { left: 49%; width: 19%; bottom: 1.5%; }
+
+.rush-bottle {
+  position: absolute;
+  z-index: 2;
+  left: var(--bottle-x, 50%);
+  top: var(--bottle-y, 2%);
+  height: 94%;
+  aspect-ratio: 440 / 1024;
+  transform: translateX(-50%) rotate(var(--bottle-angle, 0rad)) scale(var(--bottle-scale, 1));
+  transform-origin: 50% .6%;
+}
+
+.rush-bottle > img, #rush-liquid {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#rush-liquid {
+  position: absolute;
+  inset: 0;
+}
+
+#rush-dial[data-pull=you] .rush-shadow-bottle { left: 62%; width: 25%; opacity: .48; }
+#rush-dial[data-pull=rival] .rush-shadow-bottle { left: 37%; width: 25%; opacity: .48; }
+#rush-dial[data-pull=you] .rush-shadow-you { left: 25%; }
+#rush-dial[data-pull=rival] .rush-shadow-rival { left: 73%; }
+
+.rush-scoreboard {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin: 2px 12% 0;
+  text-align: left;
+}
+
+.rush-score-card {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  column-gap: .42em;
+  color: var(--scene-gold);
+  font-size: clamp(18px, 2.1vw, 30px);
+  font-weight: 850;
+}
+
+.rush-score-card-rival { color: var(--scene-mint); text-align: right; }
+.rush-score-card .number { font-size: 1.35em; font-weight: 850; line-height: 1; }
+.rush-score-card p:last-child {
+  grid-column: 1 / -1;
+  color: var(--chalk);
+  font-size: .64em;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+#rush-subtitle {
+  margin-top: clamp(8px, 1.35svh, 18px);
+  color: var(--chalk);
+  font-size: clamp(23px, 2.65vw, 38px);
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: .02em;
+}
+
+.rush-instruction {
+  margin-top: 4px;
+  font-size: clamp(14px, 1.4vw, 19px);
+  font-weight: 740;
+  line-height: 1.18;
+  color: #fff4ce;
+}
+
+@keyframes rush-title-float {
+  0%, 100% { transform: none; }
+  42% { transform: translateY(-3%) rotate(-.7deg); }
+  67% { transform: translateY(.4%) rotate(.4deg); }
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  #rush-dial {
+    padding: max(22px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(21px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  #rush-heading img { width: min(89vw, 540px); }
+  #rush-cheer { font-size: clamp(18px, 5.5vw, 26px); }
+  #rush-time { font-size: clamp(40px, 13vw, 63px); }
+  .rush-content {
+    width: min(100%, 680px);
+    width: min(100%, 680px, max(220px, calc(222cqh - 230px)));
+    margin-top: -10svh;
+  }
+  .rush-visual { transform: scale(1.04); transform-origin: center 97%; }
+  .rush-scoreboard { margin: 8px 8% 0; }
+  .rush-score-card { font-size: clamp(17px, 5.7vw, 26px); }
+  #rush-subtitle { margin-top: 15px; font-size: clamp(21px, 6.3vw, 30px); }
+}
+
+@media (max-aspect-ratio: 1 / 1) and (max-height: 640px) {
+  .rush-content { margin-top: -3svh; }
+  #rush-subtitle { margin-top: 10px; }
+}
+
+@media (min-aspect-ratio: 1 / 1) and (max-height: 530px) {
+  #rush-dial { padding-block: max(9px, env(safe-area-inset-top)) max(9px, env(safe-area-inset-bottom)); }
+  #rush-heading img { width: min(60vw, 71svh, 410px); }
+  .rush-timing {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    column-gap: clamp(13px, 2.5vw, 25px);
+    margin-top: 3px;
+  }
+  #rush-cheer { font-size: clamp(15px, 4.6svh, 22px); }
+  #rush-time { font-size: clamp(28px, 8.7svh, 45px); }
+  .rush-clock span { font-size: 14px; }
+  .rush-content {
+    width: min(78vw, 104svh, 950px);
+    width: min(78vw, 104svh, max(222px, calc(222cqh - 211px)));
+  }
+  .rush-score-card { font-size: clamp(15px, 4.45svh, 21px); }
+  #rush-subtitle { margin-top: 6px; font-size: clamp(19px, 5.85svh, 28px); }
+  .rush-instruction { margin-top: 3px; font-size: 13px; }
+}
+
+@media (pointer: coarse) {
+  .rush-keyboard { display: none; }
+}

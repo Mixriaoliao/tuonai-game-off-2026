@@ -1,0 +1,181 @@
+.ceremony-panel {
+  left: max(var(--gutter-x), env(safe-area-inset-left));
+  width: min(43vw, 610px);
+  display: grid;
+  justify-items: start;
+  gap: clamp(18px, 2.6svh, 32px);
+}
+
+#briefing-paper, #result-ticket {
+  top: 50%;
+  bottom: auto;
+  translate: 0 -50%;
+}
+
+#briefing-paper {
+  animation: tuonai-enter 525ms cubic-bezier(.18, .73, .3, 1) both;
+}
+
+.ceremony-mark { width: 100%; }
+.ceremony-milk {
+  display: block;
+  width: 75%;
+  height: clamp(26px, 6.2svh, 61px);
+  margin: 0 auto clamp(2px, .7svh, 8px) 2%;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 4px 7px rgb(53 29 13 / .41));
+  animation: milk-drop-in 510ms cubic-bezier(.2, .73, .33, 1) both;
+}
+
+#briefing-title, #result-ticket #result-title {
+  width: 100%;
+  font-size: clamp(89px, 12vw, 190px);
+  line-height: .99;
+  letter-spacing: .015em;
+  -webkit-text-stroke: .042em #753b13;
+  text-shadow: 0 .047em 0 #b16620, 0 .078em 0 #693716, 0 .12em .16em rgb(43 20 11 / .64);
+  transform-origin: 46% 89%;
+  animation: tuonai-title-pulse 5.2s ease-in-out infinite;
+}
+.ceremony-title img {
+  display: block;
+  width: min(100%, 545px);
+  height: clamp(92px, 20svh, 224px);
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 7px 10px rgb(55 23 8 / .41));
+}
+
+#briefing-line {
+  font-size: clamp(17px, 2.1vw, 29px);
+  font-weight: 850;
+  line-height: 1.24;
+}
+#briefing-feedback { color: #ffd4ae; font-size: clamp(14px, 1.7vw, 20px); font-weight: 750; }
+
+.ceremony-controls { width: 100%; }
+.ceremony-panel .ceremony-controls .btn {
+  min-height: clamp(55px, 10.5svh, 88px);
+  padding: 0 .52em .08em;
+  font-size: clamp(22px, 3.1vw, 44px);
+  font-weight: 900;
+  -webkit-text-stroke-width: 0;
+}
+.ceremony-panel .ceremony-controls #btn-primary {
+  flex: 0 1 min(100%, 478px);
+  max-width: 100%;
+}
+.ceremony-panel .ceremony-controls #btn-secondary {
+  min-height: 44px;
+  padding-inline: .61em;
+  background: rgb(61 30 15 / .59);
+  font-size: clamp(15px, 1.45vw, 20px);
+}
+.ceremony-panel .ceremony-controls #dock-actions { gap: clamp(9px, 1.25svh, 14px); }
+.result-recap { width: 100%; }
+#result-ticket .result-columns {
+  margin: 0 0 clamp(15px, 2.6svh, 27px);
+  width: min(100%, 460px);
+}
+#result-ticket .result-columns dt { font-size: clamp(15px, 1.4vw, 20px); }
+#result-ticket .result-columns dd { font-size: clamp(34px, 4.1vw, 63px); }
+
+#winner-reveal {
+  position: absolute;
+  z-index: 2;
+  left: var(--winner-x, 73%);
+  top: var(--winner-y, 72%);
+  width: min(40vw, 600px);
+  height: min(62svh, 583px);
+  translate: -50% -99%;
+  pointer-events: none;
+  transform-origin: 50% 99%;
+  animation: winner-appear 680ms cubic-bezier(.18, .74, .34, 1.12) both;
+}
+.winner-figure, #winner-sculpture, #winner-portrait { position: absolute; inset: 0; width: 100%; height: 100%; }
+#winner-portrait { object-fit: contain; object-position: center bottom; }
+.winner-contact {
+  position: absolute;
+  inset: auto 14% -4% 14%;
+  height: 9%;
+  background: radial-gradient(ellipse, rgb(56 29 14 / .62), rgb(64 36 17 / .13) 48%, transparent 68%);
+}
+.winner-burst {
+  position: absolute;
+  inset: auto 5% -2% 5%;
+  height: 20%;
+  background: radial-gradient(ellipse at center, rgb(255 231 164 / .55), transparent 68%);
+  animation: winner-burst 700ms ease-out both;
+}
+
+@keyframes winner-appear {
+  from { opacity: 0; transform: scale(.49, .33) translateY(4%); }
+  45% { opacity: 1; transform: scale(.99, 1.06); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes winner-burst {
+  0% { opacity: 0; transform: scale(.55); }
+  37% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.36); }
+}
+
+#audio-toggle {
+  position: absolute;
+  z-index: 5;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 9px;
+  color: #ffe4ad;
+  background: rgb(70 35 16 / .53);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#audio-toggle[aria-pressed="true"] { text-decoration: line-through; opacity: .84; }
+#audio-toggle:focus-visible { outline: 2px solid #ffe4ad; outline-offset: 2px; }
+
+@media (max-aspect-ratio: 1/1) {
+  #briefing-paper, #result-ticket {
+    left: 50%;
+    width: min(87vw, 498px);
+    translate: -50% 0;
+  }
+  #briefing-paper { top: max(10%, env(safe-area-inset-top)); text-align: left; }
+  #app[data-briefing] .scene { inset: auto 0 8% 0; width: 100%; height: 37%; }
+  #result-ticket {
+    top: max(2.9%, env(safe-area-inset-top));
+    bottom: max(6.8%, 56px, env(safe-area-inset-bottom));
+    align-content: space-between;
+    justify-items: stretch;
+    text-align: center;
+  }
+  #result-ticket .ceremony-milk { margin-inline: auto; object-position: center bottom; }
+  #result-ticket .ceremony-title img { margin-inline: auto; object-position: center; }
+  #briefing-title, #result-ticket #result-title { font-size: clamp(72px, 21.2vw, 130px); }
+  .ceremony-title img { height: clamp(71px, 14svh, 145px); }
+  #briefing-paper .ceremony-controls .btn, #result-ticket .ceremony-controls .btn {
+    min-height: 54px;
+    font-size: clamp(22px, 7vw, 35px);
+  }
+  #result-ticket .ceremony-controls #btn-secondary { font-size: 17px; min-height: 44px; }
+  #result-ticket .result-columns dd { font-size: clamp(29px, 8.5vw, 49px); }
+  #winner-reveal { width: min(74vw, 420px); height: min(43svh, 454px); }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 530px) {
+  .ceremony-panel { width: min(43vw, 418px); gap: 12px; }
+  #briefing-title, #result-ticket #result-title { font-size: clamp(61px, 22svh, 105px); }
+  .ceremony-title img { height: clamp(58px, 22svh, 110px); }
+  .ceremony-milk { height: clamp(18px, 5.5svh, 32px); }
+  #result-ticket .result-columns { margin-bottom: 11px; }
+  #result-ticket .result-columns dd { font-size: clamp(27px, 7.8svh, 44px); }
+  .ceremony-panel .ceremony-controls .btn { font-size: clamp(19px, 5.8svh, 31px); min-height: 48px; }
+  #winner-reveal { height: 61svh; }
+}

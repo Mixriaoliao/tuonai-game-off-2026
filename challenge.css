@@ -1,0 +1,102 @@
+#app[data-phase=challenge] {
+  --scene-scrim: radial-gradient(ellipse at 50% 51%, rgb(54 26 12 / .62), rgb(54 26 12 / .20) 57%, transparent 86%);
+}
+
+#challenge-paper {
+  inset: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(11px, 2.05svh, 24px);
+  text-align: center;
+  animation: tuonai-enter 525ms cubic-bezier(.18, .73, .3, 1) both;
+}
+
+.challenge-heading {
+  position: relative;
+  isolation: isolate;
+  transform-origin: 50% 88%;
+  animation: tuonai-title-pulse 5.2s ease-in-out infinite;
+}
+
+.challenge-heading::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2% -12% -18%;
+  background: url("assets/home/milk-splash.webp") center / 100% 100% no-repeat;
+  opacity: .66;
+}
+
+#challenge-title {
+  padding: .1em .13em .18em;
+  font-size: clamp(40px, min(8.1vw, 17svh), 112px);
+  color: #ffdd75;
+  letter-spacing: 0;
+  -webkit-text-stroke: .063em #753d12;
+  text-shadow: 0 .07em #b05d1a, 0 .12em #562a15, 0 .18em .22em rgb(46 18 7 / .66);
+}
+
+#challenge-summary, #challenge-lineup {
+  font-weight: 850;
+  line-height: 1.4;
+  font-size: clamp(16px, 2.13vw, 27px);
+}
+
+#challenge-summary { max-width: min(88vw, 590px); }
+#challenge-lineup {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .25em .85em;
+  max-width: min(89vw, 590px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--scene-gold);
+  font-size: clamp(15px, 1.55vw, 21px);
+}
+
+.challenge-actions { display: flex; justify-content: center; gap: clamp(9px, 1.6vw, 22px); }
+.challenge-key {
+  position: relative;
+  isolation: isolate;
+  pointer-events: auto;
+  min-height: clamp(53px, 12svh, 82px);
+  min-width: clamp(122px, 20vw, 252px);
+  padding: 0 .58em .12em;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: #492510;
+  font: 900 clamp(20px, min(3.6vw, 8svh), 39px) / 1.12 var(--ui-font);
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 180ms cubic-bezier(.2, .72, .36, 1.22);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.challenge-key::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--arcade-key-art) center / 100% 100% no-repeat;
+  filter: brightness(1.03) drop-shadow(0 5px 4px rgb(50 22 8 / .40));
+}
+
+#challenge-skip::before { filter: saturate(.58) brightness(1.14) drop-shadow(0 5px 4px rgb(50 22 8 / .40)); }
+.challenge-key:focus-visible { outline: 3px solid #fff2ce; outline-offset: 2px; }
+.challenge-keyboard { display: none; font-size: clamp(14px, 1.35vw, 18px); font-weight: 760; }
+
+@media (hover: hover) and (pointer: fine) {
+  .challenge-keyboard { display: block; }
+  .challenge-key.shift-choice { outline: 3px solid #fff2ce; outline-offset: 2px; }
+  .challenge-key:hover { transform: translateY(-4px) scale(1.025); }
+}
+
+.challenge-key:active { transform: translateY(3px) scale(.99); }

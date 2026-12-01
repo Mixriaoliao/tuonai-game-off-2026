@@ -1,0 +1,243 @@
+.tuonai-home {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.tuonai-home[data-laughing] { pointer-events: auto; }
+
+.tuonai-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(97deg, rgb(58 33 17 / .21), transparent 63%);
+}
+
+.tuonai-left {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50%;
+  min-height: 100%;
+  padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+}
+
+#welcome-menu {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  gap: clamp(12px, 2.1svh, 22px);
+}
+
+.tuonai-brand {
+  position: relative;
+  width: min(100%, 650px);
+  aspect-ratio: 1.55;
+  animation: tuonai-enter 525ms cubic-bezier(.18, .73, .3, 1) both;
+  transition: translate 180ms ease-out;
+}
+
+.tuonai-mark {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 82%;
+  animation: tuonai-title-pulse 5.2s ease-in-out infinite;
+}
+
+.tuonai-splash {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  bottom: 17%;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 3px 5px rgb(80 43 19 / .19));
+}
+
+.tuonai-title {
+  position: absolute;
+  z-index: 2;
+  inset: auto 4% 0;
+  pointer-events: auto;
+}
+
+.tuonai-title img,
+.tuonai-perch img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tuonai-title img { filter: drop-shadow(0 6px 6px rgb(57 27 10 / .29)); }
+.tuonai-perch img { filter: drop-shadow(0 3px 4px rgb(54 26 13 / .27)); }
+
+.tuonai-perch, .tuonai-laugh {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tuonai-perch {
+  position: absolute;
+  z-index: 2;
+  left: 43%;
+  bottom: 50%;
+  width: 46%;
+  border-radius: 20px;
+  translate: -50% 0;
+}
+
+#welcome-controls { width: min(84%, 520px); }
+
+#welcome-controls #dock-actions {
+  display: grid;
+  gap: clamp(8px, 1.25svh, 12px);
+}
+
+#welcome-controls .btn {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(60px, 10.6svh, 97px);
+  padding: 0 12px .13em;
+  border-radius: 19px;
+  background: transparent;
+  box-shadow: none;
+  color: #48290e;
+  font-size: clamp(30px, 3.4vw, 49px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: .035em;
+  white-space: nowrap;
+  transition: transform 180ms cubic-bezier(.2, .72, .36, 1.22);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#welcome-controls .btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--arcade-key-art) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 4px rgb(50 22 8 / .28));
+  transition: filter 160ms ease-out;
+}
+
+#welcome-controls #btn-extra::before {
+  filter: saturate(.73) brightness(1.07) drop-shadow(0 5px 4px rgb(50 22 8 / .26));
+}
+
+#welcome-controls .btn:focus-visible,
+#welcome-controls .welcome-selected,
+.tuonai-perch:focus-visible {
+  outline: 3px solid #fff2ca;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tuonai-brand:hover { translate: 0 -4px; }
+  #welcome-controls .btn:hover { transform: translateY(-4px) scale(1.025); }
+  #welcome-controls .btn:hover::before {
+    filter: brightness(1.07) drop-shadow(0 8px 6px rgb(50 22 8 / .36));
+  }
+  #welcome-controls #btn-extra:hover::before {
+    filter: saturate(.77) brightness(1.13) drop-shadow(0 8px 6px rgb(50 22 8 / .34));
+  }
+}
+
+#welcome-controls .btn:active { transform: translateY(3px) scale(.99); }
+
+.tuonai-laugh {
+  position: relative;
+  width: min(100%, 630px, 67svh);
+  animation: tuonai-laugh-appear 210ms ease-out both;
+}
+
+.tuonai-laugh[data-intro] { animation: tuonai-laugh-intro 3020ms ease both; }
+
+.tuonai-laugh::before {
+  content: "";
+  position: absolute;
+  inset: auto 5% -1%;
+  height: 8%;
+  background: radial-gradient(ellipse, rgb(52 27 13 / .42), transparent 70%);
+  pointer-events: none;
+}
+
+.tuonai-laugh-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.tuonai-laugh:focus-visible { outline: none; }
+.tuonai-laugh:focus-visible .tuonai-laugh-art {
+  filter: drop-shadow(0 0 4px rgb(255 237 183 / .92)) drop-shadow(0 0 2px #fff4cb);
+}
+
+@keyframes tuonai-enter {
+  from { opacity: 0; transform: translateY(9px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes tuonai-title-pulse {
+  0%, 100% { transform: none; }
+  13% { transform: translateY(-1.25%) rotate(-.88deg) scale(1.01); }
+  28% { transform: translateY(.28%) rotate(.2deg) scale(1.008, .995); }
+  34% { transform: translateY(-1.55%) rotate(.92deg) scale(1.014, 1.006); }
+  43% { transform: translateY(.28%) rotate(-.46deg); }
+  65% { transform: translateY(-.75%) rotate(-.56deg); }
+}
+
+@keyframes tuonai-laugh-appear {
+  from { opacity: 0; transform: translateY(8px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes tuonai-laugh-intro {
+  0% { opacity: 0; transform: translateY(8px) scale(.97); }
+  7%, 95% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(4px); }
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .tuonai-home::before { background: linear-gradient(175deg, rgb(58 33 17 / .21), transparent 72%); }
+  .tuonai-left {
+    width: 100%;
+    min-height: 60svh;
+    padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 18px max(16px, env(safe-area-inset-left));
+  }
+  #welcome-menu { gap: clamp(10px, 1.9svh, 16px); }
+  .tuonai-brand { width: min(100%, 54svh, 465px); }
+  .tuonai-title { inset-inline: 0; }
+  #welcome-controls { width: min(95%, 402px); }
+  #welcome-controls .btn { height: clamp(48px, 8.4svh, 72px); font-size: clamp(25px, 8.9vw, 37px); }
+  .tuonai-laugh { width: min(100%, 460px, 45svh); }
+  #app[data-phase=welcome] .scene { top: auto; bottom: 6%; height: 46%; object-position: center bottom; }
+}
+
+@media (max-aspect-ratio: 1 / 1) and (max-height: 650px) {
+  .tuonai-left { min-height: 65svh; }
+  #app[data-phase=welcome] .scene { bottom: 2%; height: 34%; }
+}
+
+@media (min-aspect-ratio: 1 / 1) and (max-height: 560px) {
+  .tuonai-left {
+    padding: max(11px, env(safe-area-inset-top)) 12px max(11px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  #welcome-menu { gap: clamp(7px, 2.6svh, 14px); }
+  .tuonai-brand { width: min(100%, 94svh); }
+  #welcome-controls { width: min(91%, 85svh, 360px); }
+  #welcome-controls #dock-actions { gap: 7px; }
+  #welcome-controls .btn { height: clamp(44px, 13.6svh, 62px); font-size: clamp(23px, 3.8vw, 34px); }
+  .tuonai-laugh { width: min(100%, 72svh); }
+}
