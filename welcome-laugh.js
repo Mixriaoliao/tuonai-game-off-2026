@@ -28,6 +28,15 @@ function welcomeLaughPose(seconds) {
   };
 }
 
+function drawLaughPose(ctx, poses, jaw, x, y, width, height) {
+  const cells = 3;
+  const cellWidth = poses.naturalWidth / cells;
+  const cellHeight = poses.naturalHeight / cells;
+  const frame = Math.round(jaw * (cells * cells - 1));
+  ctx.drawImage(poses, (frame % cells) * cellWidth, Math.floor(frame / cells) * cellHeight,
+    cellWidth, cellHeight, x, y, width, height);
+}
+
 class WelcomeLaughAnimation {
   constructor(canvas, sound, sprite) {
     this.canvas = canvas;
@@ -38,6 +47,8 @@ class WelcomeLaughAnimation {
     this.meshCtx = this.mesh.getContext('2d');
     this.sound = sound;
     this.sprite = sprite;
+    this.poses = new Image();
+    this.poses.fetchPriority = 'low';
     this.paint = this.paint.bind(this);
   }
 
@@ -47,6 +58,7 @@ class WelcomeLaughAnimation {
     sound.preload = 'auto';
     sound.src = sound.dataset.src;
     delete sound.dataset.src;
+    this.poses.src = 'assets/sculptures/laugh-poses.webp';
   }
 
   start(reducedMotion) {
@@ -76,7 +88,7 @@ class WelcomeLaughAnimation {
     const pose = this.motion ? welcomeLaughPose(clock) : { jaw: 1, shoulder: 0, recoil: 0 };
     const { shoulder, recoil } = pose;
     ctx.clearRect(0, 0, width, height);
-    if (this.sprite.naturalWidth) {
+    if (this.poses.naturalWidth || this.sprite.naturalWidth) {
       this.drawSprite(width, height, pose);
       ctx.save();
       ctx.translate(width / 2, height * .965);
@@ -93,6 +105,11 @@ class WelcomeLaughAnimation {
     ctx.clearRect(0, 0, width, height);
     const sprite = this.sprite;
     const w = width * .89;
+    if (this.poses.naturalWidth) {
+      const h = w * this.poses.naturalHeight / this.poses.naturalWidth;
+      drawLaughPose(ctx, this.poses, jaw, (width - w) / 2, height * .965 - h, w, h);
+      return;
+    }
     const h = w * sprite.naturalHeight / sprite.naturalWidth;
     const bands = 54;
     const rowHeight = sprite.naturalHeight / bands;

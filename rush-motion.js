@@ -83,10 +83,11 @@ function rushArmCurve(start, elbow, end, t) {
 }
 
 class RushTugAnimation {
-  constructor(actors, hands, smile, faces, limbs) {
+  constructor(actors, hands, smile, faces, limbs, poses) {
     this.actors = actors.getContext('2d');
     this.hands = hands.getContext('2d');
     this.smile = smile;
+    this.poses = poses;
     this.faces = faces;
     this.limbs = limbs;
   }
@@ -264,13 +265,14 @@ class RushTugAnimation {
   }
 
   drawIdle(ctx, mirror, now, alpha = 1) {
-    if (!this.smile.naturalWidth) return;
+    if (!this.poses.naturalWidth && !this.smile.naturalWidth) return;
     const breathe = this.reducedMotion ? 0 : (1 + Math.sin(now * .004 + mirror)) * .004;
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(500 + 260 * mirror, 435);
     ctx.scale(mirror * (1 + breathe * .7), 1 - breathe);
-    ctx.drawImage(this.smile, -155, -rushBodyHeight, 310, rushBodyHeight);
+    if (this.poses.naturalWidth) drawLaughPose(ctx, this.poses, 1, -155, -rushBodyHeight, 310, rushBodyHeight);
+    else ctx.drawImage(this.smile, -155, -rushBodyHeight, 310, rushBodyHeight);
     ctx.restore();
   }
 

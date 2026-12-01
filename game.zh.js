@@ -117,7 +117,8 @@ const images = {
   arena: new Image(),
   rotor: new Image(),
   rotorEnemy: new Image(),
-  roles: new Array(R.length).fill(null)
+  roles: new Array(R.length).fill(null),
+  roleOrbits: new Array(R.length).fill(null)
 };
 const failedAssets = [];
 let assetsReady = false;
@@ -141,9 +142,17 @@ function ensureRoleImage(id) {
   if (!isKnownRole(id)) return null;
   if (!images.roles[id]) {
     const fname = 'role_' + String(id).padStart(2, '0') + '.webp';
-    images.roles[id] = trackImage(new Image(), fname, 'assets/' + fname);
+    images.roles[id] = trackImage(new Image(), fname, 'assets/render/' + fname);
   }
   return images.roles[id];
+}
+
+function ensureRoleOrbit(id) {
+  if (!images.roleOrbits[id]) {
+    const name = 'orbit_' + String(id).padStart(2, '0') + '.webp';
+    images.roleOrbits[id] = trackImage(new Image(), name, 'assets/render/' + name);
+  }
+  return images.roleOrbits[id];
 }
 
 function updateAssetWarning() {
@@ -1799,7 +1808,21 @@ function drawRotorRider(pad, w, nowMs, hideUnloaded) {
   if (pad.angle !== undefined) {
     ctx.rotate(Math.sin(pad.angle) * 0.035 + Math.sin(nowMs * 0.0028 + pad.i) * 0.012);
   }
-  ctx.drawImage(image, -size * footX, -size * footY, size, size);
+  const orbit = pad.angle !== undefined && assetsReady ? ensureRoleOrbit(pad.id) : null;
+  const left = -size * footX;
+  const top = -size * footY;
+  if (orbit?.complete && orbit.naturalWidth) {
+    const grid = 4;
+    const frames = grid * grid;
+    const angle = (Math.PI / 2 - pad.angle) / (Math.PI * 2);
+    const frame = ((Math.round(angle * frames) % frames) + frames) % frames;
+    const cellWidth = orbit.naturalWidth / grid;
+    const cellHeight = orbit.naturalHeight / grid;
+    ctx.drawImage(orbit, (frame % grid) * cellWidth, Math.floor(frame / grid) * cellHeight,
+      cellWidth, cellHeight, left, top, size, size);
+  } else {
+    ctx.drawImage(image, left, top, size, size);
+  }
   ctx.restore();
 }
 
@@ -1902,7 +1925,7 @@ function drawTop(x, y, w, team, angle = 0, opts = {}) {
       hubDrawn = true;
     }
     const occupied = isKnownRole(p.id);
-    if (occupied || showEmptyPads || activePad === p.i) drawRotorSeat(p, w, activePad === p.i);
+    if (!occupied && (showEmptyPads || activePad === p.i)) drawRotorSeat(p, w, activePad === p.i);
     if (occupied) drawRotorRider(p, w, nowMs, hideUnloaded);
   }
   if (!hubDrawn) drawRotorHub(image, rotor, w);

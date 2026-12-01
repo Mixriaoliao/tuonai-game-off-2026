@@ -1,6 +1,6 @@
 # TUONAI
 
-A one-button spinning-top brawler set on a sunlit wooden desk. Race the CPU for milk, draft a team of toy figurines, and time a charged hit to win the match.
+A one-button spinning-top brawler set on a sunlit wooden desk. Race the CPU for milk, draft your team, and time a charged hit to win the match.
 
 Choose **English** or **简体中文** in the top-right corner of the opening screen. Each language has its own interface and voice cues.
 
@@ -23,6 +23,6 @@ This bilingual single-player edition runs on static hosting. It bundles its game
 
 ## Credits
 
-- AI tools assisted with development and localization, generated 2D art, and synthesized English announcements. The turntable figurines were modeled for this game in Blender.
+- AI tools assisted with development and localization, generated 2D art, and synthesized English announcements. The 3D characters were reconstructed in Blender using the game's artwork as reference.
 - The announcer uses the [Piper LJ Speech voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD), trained on the public-domain [LJ Speech dataset](https://keithito.com/LJ-Speech-Dataset/).
 - The opening laugh uses [Evil laugh](https://opengameart.org/content/evil-laugh) under CC0. The bundled [Three.js license](assets/vendor/THREE-LICENSE.txt), [meshoptimizer license](assets/vendor/MESHOPT-LICENSE.md), and [Lilita One font license](assets/fonts/LilitaOne-OFL.txt) are included.

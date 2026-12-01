@@ -157,7 +157,7 @@ const rushCheers = [
 const rushBottle = new RushMilkBottle(element('rush-bottle'), element('rush-liquid'));
 const rushTug = new RushTugAnimation(
   element('rush-characters'), element('rush-hands'),
-  element('naiwa-smile'), element('naiwa-faces'), element('naiwa-limbs')
+  element('naiwa-smile'), element('naiwa-faces'), element('naiwa-limbs'), welcomeLaugh.poses
 );
 
 function primeRushArt() {
@@ -267,12 +267,6 @@ function renderDraftFigure(roleId, now) {
   if (preview.hidden) {
     draftTurntable.show(null);
     return;
-  }
-
-  const pedestal = element('draft-pedestal');
-  if (pedestal.dataset.src) {
-    pedestal.src = pedestal.dataset.src;
-    delete pedestal.dataset.src;
   }
 
   const portrait = element('draft-figure');

@@ -109,30 +109,19 @@
 }
 
 #draft-preview {
-  --pedestal-width: min(34vw, 45svh, 438px);
+  --contact-width: min(13vw, 19svh, 180px);
   grid-area: model;
   position: relative;
   min-height: 0;
   margin: 6px 0 5px;
 }
 
-#draft-pedestal {
-  position: absolute;
-  display: block;
-  width: var(--pedestal-width);
-  height: auto;
-  left: 50%;
-  bottom: 0;
-  translate: -50% 0;
-  filter: drop-shadow(0 10px 9px rgb(64 30 11 / .37));
-}
-
 .draft-contact-shadow {
   position: absolute;
   left: 50%;
-  bottom: calc(var(--pedestal-width) * .167);
-  width: calc(var(--pedestal-width) * .46);
-  height: calc(var(--pedestal-width) * .07);
+  bottom: 4px;
+  width: var(--contact-width);
+  height: max(8px, calc(var(--contact-width) * .14));
   translate: -50% 0;
   background: radial-gradient(ellipse, rgb(48 24 12 / .58), rgb(59 34 18 / .25) 47%, transparent 72%);
 }
@@ -141,8 +130,8 @@
   position: absolute;
   left: 1.5%;
   right: 1.5%;
-  bottom: calc(var(--pedestal-width) * .193);
-  height: min(calc(100% - var(--pedestal-width) * .193), 548px);
+  bottom: 5px;
+  height: min(calc(100% - 5px), 568px);
 }
 
 #draft-sculpture, #draft-figure {
@@ -180,7 +169,7 @@
     width: min(88vw, 548px);
     bottom: max(6.4svh, 24px, env(safe-area-inset-bottom));
   }
-  #draft-preview { --pedestal-width: min(65vw, 40svh, 382px); }
+  #draft-preview { --contact-width: min(28vw, 18svh, 160px); }
   #draft-details { min-height: 58px; max-width: 60%; }
   #draft-name { font-size: clamp(25px, 7.9vw, 40px); }
   #app[data-phase=team] .scene,
@@ -213,7 +202,7 @@
   }
   #draft-milk { margin-bottom: 5px; }
   #draft-slots { margin-top: 4px; }
-  #draft-preview { --pedestal-width: min(27vw, 42svh, 256px); margin-block: 2px 1px; }
+  #draft-preview { --contact-width: min(14vw, 18svh, 100px); margin-block: 2px 1px; }
   #draft-name { font-size: clamp(21px, 5.9svh, 30px); }
   #draft-controls { margin-top: 6px; }
 }

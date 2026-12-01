@@ -58,8 +58,25 @@ function loadFigureBytes(role) {
   return figureBytes.get(key);
 }
 
-const modelFacing = { 0: -.27, 3: -.18, 4: -.30, 5: .66, 6: -.11, 9: .76, 10: -.19,
-  11: .26, 12: -.23, 13: -.18, 15: .24, 16: -.21, laugh: -.13 };
+function disposeFigure(group) {
+  const geometry = new Set();
+  const materials = new Set();
+  const maps = new Set();
+  group.traverse(node => {
+    if (!node.isMesh) return;
+    geometry.add(node.geometry);
+    for (const material of [node.material].flat()) {
+      materials.add(material);
+      if (material.map) maps.add(material.map);
+    }
+  });
+  geometry.forEach(item => item.dispose());
+  materials.forEach(item => item.dispose());
+  maps.forEach(map => {
+    map.dispose();
+    map.source.data?.close?.();
+  });
+}
 
 class FigureTurntable {
   constructor(canvas, portrait, reducedMotion) {
@@ -93,21 +110,21 @@ class FigureTurntable {
     this.renderer.setClearColor(0, 0);
     this.renderer.outputColorSpace = t.SRGBColorSpace;
     this.renderer.toneMapping = t.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = .94;
+    this.renderer.toneMappingExposure = 1.01;
     this.gl = context;
     this.loader = new t.GLTFLoader().setMeshoptDecoder(t.MeshoptDecoder);
     this.scene = new t.Scene();
-    this.scene.environmentIntensity = .41;
+    this.scene.environmentIntensity = .20;
     const generator = new t.PMREMGenerator(this.renderer);
     const studio = new t.RoomEnvironment();
     const map = generator.fromScene(studio, .032);
     this.scene.environment = map.texture;
     studio.dispose();
     generator.dispose();
-    this.scene.add(new t.HemisphereLight(0xffeed6, 0xb27959, .89));
-    const key = new t.DirectionalLight(0xffe0ac, 1.76);
+    this.scene.add(new t.HemisphereLight(0xfff7ea, 0xc6ac98, 1.16));
+    const key = new t.DirectionalLight(0xffeed6, 1.22);
     key.position.set(-2.8, 3.4, 4.2);
-    const fill = new t.DirectionalLight(0xfff4de, 1.05);
+    const fill = new t.DirectionalLight(0xfff8ec, .74);
     fill.position.set(2.8, 2.2, -3.8);
     this.scene.add(key, fill);
     this.camera = new t.OrthographicCamera(-1, 1, 1, -1, .05, 40);
@@ -122,13 +139,9 @@ class FigureTurntable {
   clearModel() {
     if (!this.model) return;
     this.scene.remove(this.model);
-    this.model.traverse(node => {
-      if (!node.isMesh) return;
-      node.geometry.dispose();
-      for (const mat of [node.material].flat()) mat.dispose();
-    });
+    disposeFigure(this.model);
     this.model = null;
-    this.mouth = null;
+    this.jaw = null;
   }
 
   show(role) {
@@ -154,18 +167,14 @@ class FigureTurntable {
       const size = new t.Box3().setFromObject(asset.scene);
       asset.scene.position.y -= size.min.y;
       if (generation !== this.generation) {
-        group.traverse(node => {
-          if (!node.isMesh) return;
-          node.geometry.dispose();
-          for (const material of [node.material].flat()) material.dispose();
-        });
+        disposeFigure(group);
         return;
       }
       this.height = size.max.y - size.min.y;
       this.radius = Math.hypot(Math.max(Math.abs(size.min.x), Math.abs(size.max.x)),
         Math.max(Math.abs(size.min.z), Math.abs(size.max.z)));
       this.model = group;
-      this.mouth = group.getObjectByName('LaughMouth');
+      this.jaw = group.getObjectByProperty('isMesh', true);
       this.scene.add(group);
       this.elapsed = 0;
       this.lastFrame = null;
@@ -199,11 +208,12 @@ class FigureTurntable {
     this.yaw = (this.elapsed % turnDuration) * Math.PI * 2 / turnDuration;
     if (reaction) {
       const { jaw, shoulder, recoil } = reaction;
-      this.model.rotation.set(.026 * shoulder, (modelFacing.laugh + .10 * recoil), .040 * recoil);
+      this.model.rotation.set(.026 * shoulder, .10 * recoil, .040 * recoil);
       this.model.scale.set(1 + .047 * shoulder, 1 - .047 * shoulder, 1 + .027 * shoulder);
-      if (this.mouth) this.mouth.scale.y = .71 + .30 * jaw;
+      const morph = this.jaw?.morphTargetDictionary?.JawRelax;
+      if (morph !== undefined) this.jaw.morphTargetInfluences[morph] = (1 - jaw) * .90;
     } else {
-      this.model.rotation.y = (modelFacing[this.role] || 0) + this.yaw;
+      this.model.rotation.y = this.yaw;
     }
     this.renderer.render(this.scene, this.camera);
     if (this.canvas.hidden) {
